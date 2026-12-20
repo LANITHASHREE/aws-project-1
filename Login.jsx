@@ -1,0 +1,8 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Compass } from 'lucide-react'
+export default function Login() {
+  const [mode,setMode]=useState('login'); const [message,setMessage]=useState('')
+  const submit=e=>{e.preventDefault();setMessage('Demo only: authentication is not connected to a backend.')}
+  return <main className="auth-page"><div className="auth-card"><Link to="/" className="brand"><span className="brand-mark"><Compass size={21}/></span>tripnest<span className="brand-dot">.</span></Link><div className="eyebrow">WELCOME TO YOUR NEXT JOURNEY</div><h1>{mode==='login'?'Good to see you.':'Join the journey.'}</h1><p>{mode==='login'?'Sign in to keep your travel plans close.':'Create an account to save your favourite stays.'}</p><form onSubmit={submit}><label>Email address<input type="email" required placeholder="you@example.com"/></label><label>Password<input type="password" required minLength="6" placeholder="At least 6 characters"/></label><button className="btn btn-accent btn-full">{mode==='login'?'Sign in':'Create account'}</button></form>{message&&<p className="form-hint">{message}</p>}<p className="auth-switch">{mode==='login'?"New to TripNest?":"Already have an account?"} <button onClick={()=>{setMode(mode==='login'?'register':'login');setMessage('')}}>{mode==='login'?'Create account':'Sign in'}</button></p><Link to="/" className="back-link">← Back to home</Link></div></main>
+}
